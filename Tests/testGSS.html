@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Test GSS</title>
+    </head>
+    <script src="goldenSectionSearch_0_1.js"></script>
+    <script>
+        let res1 = goldenSectionSearch(
+            function(x){
+                return x * x;
+            },
+            -10,
+            20
+        );
+
+        let res2 = goldenSectionSearch(
+            function(x){
+                return (x - 2) * (x - 2);
+            },
+            -10,
+            20,
+            {
+                maxNITer : 100,
+                absTol : 0.1
+            }
+        );
+
+        let res3 = goldenSectionSearch(
+            function(x){
+                return Math.pow(x, 3) - Math.pow(x, 2);
+            },
+            0,
+            1,
+            {
+                maxNITer : 100,
+                absTol : 0.0,
+                relTol : 0.01
+            }
+        );
+
+        console.log(`Minimum at ${res1.objective}, expected location: 0`);
+        console.log(`Minimum at ${res2.objective}, expected location: 2`);
+        console.log(`Minimum at ${res3.objective}, expected location: ~0.7ish`);
+    </script>
+</html>
